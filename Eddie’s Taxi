@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eddie’s Taxi | Local & Airport Transfers</title>
+  <style>
+    :root {
+      --primary: #f2a900;
+      --dark: #1e1e24;
+      --light: #f8f9fa;
+      --whatsapp: #25D366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { color: #333; background-color: var(--light); line-height: 1.6; }
+
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+    .btn-call {
+      background: var(--primary);
+      color: var(--dark);
+      padding: 0.6rem 1.2rem;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.1rem; margin-bottom: 2rem; color: #ddd; }
+
+    .booking-card {
+      background: white;
+      color: var(--dark);
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .form-group { margin-bottom: 1.2rem; text-align: left; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--whatsapp);
+      color: white;
+      border: none;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-whatsapp:hover { background: #20ba5a; }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Eddie’s Taxi</div>
+    <!-- Replace with your phone number -->
+    <a href="tel:+447000000000" class="btn-call">📞 Call Eddie</a>
+  </header>
+
+  <section class="hero">
+    <h1>Eddie’s Taxi Service</h1>
+    <p>Local rides, long distance & airport transfers</p>
+
+    <div class="booking-card">
+      <h2 style="margin-bottom: 1.2rem; font-size: 1.4rem;">Book or Get a Quote</h2>
+      <form id="taxiBookingForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="pickup">Pickup Address / Postcode</label>
+          <input type="text" id="pickup" placeholder="e.g. 12 High Street" required>
+        </div>
+        <div class="form-group">
+          <label for="dropoff">Drop-off / Destination</label>
+          <input type="text" id="dropoff" placeholder="e.g. Heathrow Terminal 5" required>
+        </div>
+        <div class="form-group">
+          <label for="datetime">Date & Pickup Time</label>
+          <input type="datetime-local" id="datetime" required>
+        </div>
+        <div class="form-group">
+          <label for="passengers">Number of Passengers</label>
+          <select id="passengers">
+            <option value="1">1 Passenger</option>
+            <option value="2">2 Passengers</option>
+            <option value="3">3 Passengers</option>
+            <option value="4+">4+ Passengers</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-whatsapp">
+          💬 Send Booking Request via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Eddie’s Taxi. Reliable Local Service.</p>
+  </footer>
+
+  <script>
+    document.getElementById('taxiBookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // IMPORTANT: Replace this with your full UK WhatsApp number (including international code, without + or spaces)
+      // Example for 07123 456789 -> 447123456789
+      const myPhoneNumber = "447000000000"; 
+
+      const name = document.getElementById('name').value;
+      const pickup = document.getElementById('pickup').value;
+      const dropoff = document.getElementById('dropoff').value;
+      const datetime = document.getElementById('datetime').value;
+      const passengers = document.getElementById('passengers').value;
+
+      // Format the date/time string to be readable
+      const formattedDate = new Date(datetime).toLocaleString('en-GB', { 
+        dateStyle: 'medium', 
+        timeStyle: 'short' 
+      });
+
+      // Build the message
+      const textMessage = `Hello Eddie! I would like to request a booking/quote for *Eddie's Taxi*:%0A%0A` +
+        `👤 *Name:* ${encodeURIComponent(name)}%0A` +
+        `📍 *Pickup:* ${encodeURIComponent(pickup)}%0A` +
+        `🏁 *Destination:* ${encodeURIComponent(dropoff)}%0A` +
+        `📅 *Date & Time:* ${encodeURIComponent(formattedDate)}%0A` +
+        `👥 *Passengers:* ${encodeURIComponent(passengers)}`;
+
+      // Direct WhatsApp link
+      const whatsappURL = `https://wa.me/${myPhoneNumber}?text=${textMessage}`;
+
+      // Open WhatsApp in a new tab/app
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+
+</body>
+</html>
